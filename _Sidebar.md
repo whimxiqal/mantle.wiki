@@ -1,1 +1,0 @@
-- [Getting Started](Getting-Started.md)
