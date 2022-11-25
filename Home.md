@@ -51,7 +51,7 @@ shadowJar {
 
 ### Maven
 
-**pom.xml**: Work in progress (does not include `antlr.generateGrammarSource` task). Gradle is recommended.
+**pom.xml**: UNTESTED, Gradle is recommended.
 
 ```
 <project ...>
@@ -91,6 +91,22 @@ shadowJar {
                     </execution>
                 </executions>
             </plugin>
+            <plugin>
+                <groupId>org.antlr</groupId>
+                <artifactId>antlr4-maven-plugin</artifactId>
+                <version>4.3</version>
+                <executions>
+                    <execution>
+                        <configuration>
+                            <goals>
+                                <goal>antlr4</goal>
+                            </goals>
+                            <visitor>true</visitor>
+                            <sourceDirectory>src/main/antlr/path/to/antlr/file/</libDirectory>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
         </plugins>
     </build>
 
@@ -114,7 +130,6 @@ shadowJar {
             <groupId>org.antlr</groupId>
             <artifactId>antlr4</artifactId>
             <version>4.9.3</version>
-            <scope>compile</scope>
         </dependency>
     </dependencies>
 </project>
